@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section class="ui-page">
+    <div class="container">
+        <div class="ui-card form-card">
+            <h1 class="ui-title">Yangilikni o'chirish</h1>
+            <p class="ui-subtitle"><b>{{ news.title|truncatewords:8 }}</b> maqolasini o'chirmoqchimisiz?</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="ui-actions">
+                    <button type="submit" class="ui-btn ui-btn-danger">Ha, o'chirish</button>
+                    <a href="{{ news.get_absolute_url }}" class="ui-btn ui-btn-light">Bekor qilish</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}

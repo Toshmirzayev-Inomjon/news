@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section class="ui-page">
+    <div class="container">
+        <div class="ui-card form-card">
+            <h1 class="ui-title">Yangilikni tahrirlash</h1>
+            <p class="ui-subtitle">Maqola ma'lumotlarini yangilang.</p>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="ui-actions">
+                    <button type="submit" class="ui-btn">Saqlash</button>
+                    <a href="{% url 'home_page' %}" class="ui-btn ui-btn-light">Bekor qilish</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}

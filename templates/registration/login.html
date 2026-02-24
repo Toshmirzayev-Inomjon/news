@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="ui-page">
+    <div class="container">
+        <div class="ui-card form-card">
+            <h1 class="ui-title">Profilga kirish</h1>
+            <p class="ui-subtitle">Login va parol orqali tizimga kiring.</p>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="ui-actions">
+                    <button type="submit" class="ui-btn">Kirish</button>
+                    <a href="{% url 'password_reset' %}" class="ui-btn ui-btn-light">Parolni unutdingizmi?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock content %}

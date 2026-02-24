@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="ui-page">
+    <div class="container">
+        <div class="ui-card form-card text-center">
+            <h2 class="ui-title">Hisobdan chiqildi</h2>
+            <p class="ui-subtitle">Qayta kirish uchun tugmani bosing.</p>
+            <a href="{% url 'login' %}" class="ui-btn">Login qilish</a>
+        </div>
+    </div>
+</section>
+{% endblock content %}

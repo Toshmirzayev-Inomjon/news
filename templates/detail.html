@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_head %}
+<meta name="description" content="{{ news.body|truncatechars:155 }}">
+<meta property="og:title" content="{{ news.title }}">
+<meta property="og:description" content="{{ news.body|truncatechars:160 }}">
+{% if news.image %}<meta property="og:image" content="{{ news.image.url }}">{% endif %}
+{% endblock extra_head %}
+
+{% block content %}
+<section class="ui-page">
+    <div class="container">
+        <article class="ui-card">
+            <img src="{{ news.image.url }}" alt="{{ news.title }}" class="news-detail-cover">
+            <h1 class="ui-title">{{ news.title }}</h1>
+            <p class="news-meta">{{ news.publish_time }}</p>
+            <p class="news-body">{{ news.body }}</p>
+            <div class="ui-actions">
+                <a href="{% url 'news_update' news.slug %}" class="ui-btn">Tahrirlash</a>
+                <a href="{% url 'news_delete' news.slug %}" class="ui-btn ui-btn-danger">O'chirish</a>
+            </div>
+        </article>
+
+        <div class="ui-card mt-4">
+            <h2 class="ui-title" style="font-size:22px;">Kommentlar</h2>
+            {% for comment in comments %}
+            <div class="profile-item mb-2">
+                <strong>{{ comment.user.username }}</strong>
+                <div class="news-meta">{{ comment.created_at }}</div>
+                <p class="mb-0">{{ comment.body }}</p>
+            </div>
+            {% empty %}
+            <p>Hali komment yo'q.</p>
+            {% endfor %}
+
+            {% if request.user.is_authenticated %}
+            <form method="post" action="{% url 'news_comment_add' news.slug %}" class="mt-3">
+                {% csrf_token %}
+                {{ comment_form.as_p }}
+                <button type="submit" class="ui-btn">Komment yuborish</button>
+            </form>
+            {% else %}
+            <p class="mt-3">Komment yozish uchun login qiling.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% endblock content %}

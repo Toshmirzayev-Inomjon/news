@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section class="ui-page">
+    <div class="container">
+        <div class="ui-card mb-4">
+            <h1 class="ui-title mb-3">Jahon Yangiliklari</h1>
+            <form method="get" class="row">
+                <div class="col-md-4 mb-2">
+                    <input type="text" name="q" value="{{ filters.q }}" class="form-control" placeholder="Qidiruv...">
+                </div>
+                <div class="col-md-3 mb-2">
+                    <input type="text" name="category" value="{{ filters.category }}" class="form-control" placeholder="Kategoriya">
+                </div>
+                <div class="col-md-2 mb-2">
+                    <input type="date" name="date_from" value="{{ filters.date_from }}" class="form-control">
+                </div>
+                <div class="col-md-2 mb-2">
+                    <input type="date" name="date_to" value="{{ filters.date_to }}" class="form-control">
+                </div>
+                <div class="col-md-1 mb-2">
+                    <button type="submit" class="ui-btn">Go</button>
+                </div>
+            </form>
+        </div>
+        <div class="row">
+            {% for jahon in world_news %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <article class="world-card">
+                    <a href="{{ jahon.get_absolute_url }}">
+                        <img src="{{ jahon.image.url }}" alt="{{ jahon.title }}">
+                    </a>
+                    <div class="card-body">
+                        <h2 class="card-title">
+                            <a href="{{ jahon.get_absolute_url }}" class="cl2 hov-cl10 trans-03">
+                                {{ jahon.title }}
+                            </a>
+                        </h2>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="ui-card">Hozircha yangilik topilmadi.</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if is_paginated %}
+        <div class="ui-card d-flex align-items-center justify-content-between">
+            <div>
+                {% if page_obj.has_previous %}
+                <a class="ui-btn ui-btn-light" href="?page={{ page_obj.previous_page_number }}&q={{ filters.q }}&category={{ filters.category }}&date_from={{ filters.date_from }}&date_to={{ filters.date_to }}">Oldingi</a>
+                {% endif %}
+            </div>
+            <div>Sahifa {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</div>
+            <div>
+                {% if page_obj.has_next %}
+                <a class="ui-btn ui-btn-light" href="?page={{ page_obj.next_page_number }}&q={{ filters.q }}&category={{ filters.category }}&date_from={{ filters.date_from }}&date_to={{ filters.date_to }}">Keyingi</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock content %}
